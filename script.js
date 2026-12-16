@@ -57,6 +57,11 @@ const dataProyek = [
         nama: 'Sistem Absensi Guru & Siswa',
         deskripsi: 'Pengembangan aplikasi absensi berbasis web untuk sekolah menggunakan PHP dan MySQL',
         tahun: '2026'
+    },
+    {
+        nama: 'Sistem Penggajian Karyawan',
+        deskripsi: 'Pengembangan aplikasi penggajian berbasis web untuk perusahaan menggunakan Laravel',
+        tahun: '2025'
     }
 ];
 
