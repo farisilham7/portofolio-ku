@@ -36,44 +36,72 @@ tombolTema.addEventListener('click', function() {
     }
 });
 
-// 4. Data Proyek Dinamis (Array of Objects)
-const dataProyek = [
-    {
-        nama: 'Website Portofolio',
-        deskripsi: 'Membuat website portofolio pribadi responsif menggunakan HTML5, CSS3, dan JavaScript.',
-        tahun: '2026'
-    },
-    {
-        nama: 'Aplikasi Catatan',
-        deskripsi: 'Mengembangkan aplikasi catatan sederhana berbasis web menggunakan JavaScript.',
-        tahun: '2026'
-    },
-    {
-        nama: 'Sistem Simulasi Dasar',
-        deskripsi: 'Proyek latihan algoritma dan struktur data menggunakan Python.',
-        tahun: '2026'
-    },
-    {
-        nama: 'Sistem Absensi Guru & Siswa',
-        deskripsi: 'Pengembangan aplikasi absensi berbasis web untuk sekolah menggunakan PHP dan MySQL',
-        tahun: '2026'
-    },
-    {
-        nama: 'Sistem Penggajian Karyawan',
-        deskripsi: 'Pengembangan aplikasi penggajian berbasis web untuk perusahaan menggunakan Laravel',
-        tahun: '2025'
-    }
-];
-
+// 4. Mengambil & Memfilter Data Repositori dari API GitHub
 const tabelProyekBody = document.getElementById('daftar-proyek-body');
+const inputCariRepo = document.getElementById('cari-repo');
+let semuaRepositori = []; // Wadah untuk menyimpan data asli dari API
 
-// Render setiap objek proyek menjadi baris <tr> di dalam tabel
-dataProyek.forEach(function(proyek) {
-    const baris = document.createElement('tr');
-    baris.innerHTML = `
-        <td>${proyek.nama}</td>
-        <td>${proyek.deskripsi}</td>
-        <td>${proyek.tahun}</td>
-    `;
-    tabelProyekBody.appendChild(baris);
+// Fungsi khusus untuk menggambar baris tabel
+function renderTabel(daftarRepo) {
+    tabelProyekBody.innerHTML = '';
+
+    if (daftarRepo.length === 0) {
+        tabelProyekBody.innerHTML = '<tr><td colspan="3">Repositori tidak ditemukan.</td></tr>';
+        return;
+    }
+
+    daftarRepo.forEach(function(repo) {
+        const baris = document.createElement('tr');
+        const deskripsi = repo.description || 'Tidak ada deskripsi.';
+        const bahasa = repo.language || 'Lainnya';
+        const tahunUpdate = new Date(repo.updated_at).getFullYear();
+
+        const selNama = document.createElement('td');
+        const tautan = document.createElement('a');
+        tautan.href = repo.html_url;
+        tautan.textContent = repo.name;
+        tautan.target = '_blank';
+        tautan.rel = 'noopener noreferrer';
+        selNama.appendChild(tautan);
+
+        const selDeskripsi = document.createElement('td');
+        selDeskripsi.textContent = deskripsi;
+
+        const selInfo = document.createElement('td');
+        selInfo.textContent = `${bahasa} (${tahunUpdate})`;
+
+        baris.appendChild(selNama);
+        baris.appendChild(selDeskripsi);
+        baris.appendChild(selInfo);
+        tabelProyekBody.appendChild(baris);
+    });
+}
+
+async function ambilRepositoriGitHub() {
+    const url = 'https://api.github.com/users/farisilham7/repos?sort=updated';
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Gagal memuat data (Status: ${response.status})`);
+        }
+
+        semuaRepositori = await response.json();
+        renderTabel(semuaRepositori);
+    } catch (error) {
+        tabelProyekBody.innerHTML = `<tr><td colspan="3">Terjadi kesalahan: ${error.message}</td></tr>`;
+    }
+}
+
+// Dengarkan setiap ketikan pengguna di kotak pencarian
+inputCariRepo.addEventListener('input', function() {
+    const kataKunci = inputCariRepo.value.toLowerCase();
+
+    const hasilFilter = semuaRepositori.filter(function(repo) {
+        return repo.name.toLowerCase().includes(kataKunci);
+    });
+
+    renderTabel(hasilFilter);
 });
+
+ambilRepositoriGitHub();
