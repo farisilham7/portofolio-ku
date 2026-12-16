@@ -1,0 +1,251 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #E8DCC8; /* Warm Beige dari palet sebagai latar utama */
+    color: #1F2A44;            /* Teks utama menggunakan Navy agar kontras & mewah */
+    margin: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header, footer {
+    background-color: #1F2A44; /* Navy dari palet sebagai warna dominan atas & bawah */
+    color: #E8DCC8;            /* Teks menggunakan Warm Beige */
+    text-align: center;
+    padding: 36px 16px;
+}
+
+header h1 {
+    color: #C6A75E;            /* Nama utama disorot dengan Soft Gold */
+    letter-spacing: 0.5px;
+}
+
+.section-utama {
+    background-color: #FBF9F5; /* Putih gading hangat (turunan terang Warm Beige) */
+    color: #1F2A44;
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 28px;
+    border-radius: 10px;
+    border: 1px solid #D6C7B2; /* Garis tepi senada dengan Warm Beige */
+    box-shadow: 0 4px 14px rgba(31, 42, 68, 0.08);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.section-utama h2 {
+    color: #1F2A44;
+    border-bottom: 2px solid #C6A75E; /* Garis bawah judul dengan aksen Soft Gold */
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+.section-utama h3 {
+    color: #1F2A44;
+}
+
+figure {
+    margin: 0;
+    text-align: center;
+}
+
+figure img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #C6A75E; /* Bingkai foto melingkar berwarna Soft Gold */
+}
+
+figure figcaption {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    color: #52607A;            /* Navy lembut untuk keterangan foto */
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #E8DCC8;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #C6A75E;            /* Menu navigasi menyala Soft Gold saat disentuh kursor */
+}
+
+.tentang-container {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #D6C7B2;
+}
+
+th {
+    background-color: #1F2A44; /* Kepala tabel Navy tegas */
+    color: #E8DCC8;            /* Teks kepala tabel Warm Beige */
+    font-weight: 600;
+}
+
+.section-utama a {
+    color: #1F2A44;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid #C6A75E; /* Garis bawah halus berwarna Soft Gold */
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.section-utama a:hover {
+    color: #9E7F3B;            /* Emas gelap saat hover agar tetap terbaca jelas */
+    border-bottom-color: #1F2A44;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #1F2A44;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #FFFFFF;
+    color: #1F2A44;
+    border: 1px solid #C7B8A1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #C6A75E;     /* Garis fokus Soft Gold */
+    box-shadow: 0 0 0 3px rgba(198, 167, 94, 0.25);
+}
+
+button {
+    background-color: #C6A75E; /* Tombol aksi utama Soft Gold */
+    color: #1F2A44;            /* Teks Navy di atas emas (sesuai contoh kotak di gambar!) */
+    padding: 12px 26px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+    background-color: #1F2A44; /* Berubah menjadi Navy saat disentuh kursor */
+    color: #E8DCC8;            /* Teks berubah menjadi Warm Beige */
+}
+
+/* =========================================
+   SKEMA WARNA DARK MODE (LUXURY NIGHT)
+   ========================================= */
+body.dark-mode {
+    background-color: #141B2D; /* Navy sangat gelap untuk latar belakang malam */
+    color: #E8DCC8;            /* Seluruh teks menjadi Warm Beige */
+}
+
+body.dark-mode .section-utama {
+    background-color: #1F2A44; /* Kartu menggunakan Navy utama dari palet */
+    color: #E8DCC8;
+    border-color: #324163;
+}
+
+body.dark-mode .section-utama h2,
+body.dark-mode .section-utama h3,
+body.dark-mode .form-group label {
+    color: #C6A75E;            /* Judul & label menyala Soft Gold di mode gelap */
+}
+
+body.dark-mode figure figcaption {
+    color: #C7B8A1;
+}
+
+body.dark-mode th {
+    background-color: #141B2D;
+    color: #C6A75E;
+}
+
+body.dark-mode td {
+    border-bottom-color: #324163;
+}
+
+body.dark-mode .section-utama a {
+    color: #C6A75E;
+    border-bottom-color: #E8DCC8;
+}
+
+body.dark-mode .section-utama a:hover {
+    color: #E8DCC8;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background-color: #141B2D;
+    color: #E8DCC8;
+    border-color: #324163;
+}
+
+#theme-toggle {
+    margin-top: 18px;
+    background-color: transparent;
+    color: #C6A75E;
+    border: 1px solid #C6A75E; /* Tombol bergaya outline emas elegan */
+}
+
+#theme-toggle:hover {
+    background-color: #C6A75E;
+    color: #1F2A44;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (LAYAR HP)
+   ========================================= */
+@media (max-width: 600px) {
+    .tentang-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

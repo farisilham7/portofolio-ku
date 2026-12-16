@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio resmi Muhammad Faris Ilham">
+    <meta name="author" content="Muhammad Faris Ilham">
+    <title>Portofolio | Muhammad Faris Ilham</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BAGIAN HEADER & NAVIGASI -->
+    <header>
+        <h1>Muhammad Faris Ilham</h1>
+        <p>Halo, saya <strong>Muhammad Faris Ilham</strong>. Saya seorang mahasiswa yang sedang belajar <em>HTML</em> dan membuat <em>portofolio</em> sederhana ini untuk menampilkan beberapa proyek yang telah saya kerjakan.</p>
+    <nav>
+        <ul>
+            <li><a href="#tentang-saya">Tentang Saya</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#riwayat-pendidikan">Riwayat Pendidikan</a></li>
+            <li><a href="#proyek">Proyek</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+    <button id="theme-toggle" type="button">Mode Gelap</button>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+        <section id="tentang-saya" class="section-utama">
+            <h2>Tentang Saya</h2>
+            <div class="tentang-container">
+                <figure>
+                    <img src="foto-formal.png" alt="Foto profil Muhammad Faris Ilham" width="200">
+                    <figcaption>Muhammad Faris Ilham - Mahasiswa S1 Teknik Informatika</figcaption>
+                </figure>
+                <p>Saya adalah seorang mahasiswa yang sedang mengikuti perkuliahan di bidang Teknik Informatika Universitas Bina Sarana Informatika. <br> Saya tertarik dengan pengembangan web dan ingin terus belajar untuk meningkatkan keterampilan saya.</p>
+            </div>
+        </section>
+        <section id="keahlian" class="section-utama">
+            <h2>Keahlian & Minat</h2>
+            <ul>
+                <li>Coding</li>
+                <li>Desain Web</li>
+                <li>Pengembangan Aplikasi</li>
+            </ul>
+        </section>
+        <section id="riwayat-pendidikan" class="section-utama">
+            <h2>Riwayat Pendidikan</h2>
+            <ol>
+                <li>MI Bidayatul Hidayah, lulus tahun 2017</li>
+                <li>MTS Daarul Mughni Al Maaliki, lulus tahun 2020</li>
+                <li>MAs Madinatul Ulum, lulus tahun 2023</li>
+                <li>Universitas BSI Kampus Kota Sukabumi</li>
+            </ol>
+        </section>
+        <section id="proyek" class="section-utama">
+            <h2>Daftar Proyek</h2>
+            <p>Beberapa proyek yang telah saya kerjakan:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Proyek</th>
+                        <th>Deskripsi Singkat</th>
+                        <th>Produksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftar-proyek-body">
+                <!-- Baris proyek akan diisi otomatis oleh JavaScript -->
+            </tbody>
+            </table>
+        </section>
+        <section id="kontak" class="section-utama">
+            <h2>Kontak & Tautan</h2>
+            <ul>
+                <li><a href="https://www.instagram.com/elvariss___/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="https://www.linkedin.com/in/muhammad-faris-ilham-b74b38451/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/farisilham7" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <h3>Kirim Pesan Langsung</h3>
+            <form id="contact-form" method="get">
+    <div class="form-group">
+        <label for="nama">Nama</label>
+        <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Masukkan Nama Anda"
+            autocomplete="name"
+            maxlength="100"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Masukkan Email Anda"
+            autocomplete="email"
+            maxlength="150"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="keperluan">Subjek</label>
+        <select id="keperluan" name="keperluan" required>
+            <option value="" disabled selected>Pilih Subjek</option>
+            <option value="kolaborasi">Kolaborasi</option>
+            <option value="saran">Saran</option>
+            <option value="kerjasama">Kerjasama</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="pesan">Pesan</label>
+        <textarea
+            id="pesan"
+            name="pesan"
+            rows="4"
+            placeholder="Tulis pesan Anda di sini..."
+            maxlength="2000"
+            required
+        ></textarea>
+    </div>
+
+    <button type="submit">Kirim Pesan</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+</form>
+
+        </section>
+    </main>
+
+    <!-- BAGIAN FOOTER -->
+    <footer>
+        <p>&copy; 2026 Muhammad Faris Ilham. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
