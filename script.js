@@ -3,16 +3,34 @@ const formKontak = document.getElementById('contact-form');
 const inputNama = document.getElementById('nama');
 const statusPesan = document.getElementById('form-status');
 
-// 2. Dengarkan event 'submit' saat tombol Kirim Pesan ditekan
-formKontak.addEventListener('submit', function(event) {
+// 2. Kirim form ke Formspree secara asynchronous tanpa reload
+formKontak.addEventListener('submit', async function(event) {
     event.preventDefault();
-    const namaPengirim = inputNama.value;
 
-    statusPesan.textContent = `Terima kasih, ${namaPengirim}! Pesan Anda telah berhasil dicatat.`;
-    statusPesan.style.fontWeight = '600';
+    const namaPengirim = inputNama.value;
+    const dataForm = new FormData(formKontak);
+
+    statusPesan.textContent = 'Sedang mengirim pesan...';
     statusPesan.style.marginTop = '12px';
 
-    formKontak.reset();
+    try {
+        const response = await fetch(formKontak.action, {
+            method: 'POST',
+            body: dataForm,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            statusPesan.textContent = `Terima kasih, ${namaPengirim}! Pesan Anda sudah terkirim ke email saya.`;
+            formKontak.reset();
+        } else {
+            statusPesan.textContent = 'Maaf, terjadi kendala saat mengirim pesan. Silakan coba lagi.';
+        }
+    } catch (error) {
+        statusPesan.textContent = 'Gagal terhubung ke server. Periksa koneksi internet Anda.';
+    }
 });
 
 // 3. Fitur Ganti Tema + Simpan ke localStorage
